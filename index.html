@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Quiz Propiedad Intelectual</title>
+<meta name="description" content="Quiz para memorizar las 76 preguntas del banco de Propiedad Intelectual (primer parcial): selección múltiple, emparejamiento y verdadero o falso.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23ffe14a'/%3E%3Cpath d='M17 33l10 10 20-22' fill='none' stroke='%2317160f' stroke-width='7' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@400;500;600;700&family=Source+Serif+4:opsz,wght@8..60,600;8..60,700&display=swap">
+<link rel="stylesheet" href="css/estilos.css">
+</head>
+<body>
+
+<header class="banda">
+  <div class="banda-in">
+    <h1>Propiedad Intelectual</h1>
+    <p class="como">Banco del primer parcial: cada vuelta pasa por las 76 preguntas. Si fallas, verás por qué y la pregunta volverá a salir hasta que la aciertes dos veces seguidas.</p>
+    <div class="medidor">
+      <p class="m-txt"><b id="m-num">0</b> de <span id="m-tot">76</span> dominadas</p>
+      <div class="barra" id="m-prog" role="progressbar" aria-label="Preguntas dominadas" aria-valuemin="0" aria-valuemax="76" aria-valuenow="0"><i id="m-barra"></i></div>
+    </div>
+    <nav class="nav" aria-label="Menú">
+      <button type="button" class="b-banda" id="btn-opciones" aria-label="Opciones">
+        <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M4 7h9M17 7h3M4 17h3M11 17h9" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><circle cx="15" cy="7" r="2.2" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="9" cy="17" r="2.2" fill="none" stroke="currentColor" stroke-width="2"/></svg>
+        <span class="t">Opciones</span>
+      </button>
+      <a class="b-banda" href="#respuestas" id="btn-resp" aria-label="Ver todas las respuestas">
+        <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M10 6h10M10 12h10M10 18h10" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><path d="M3.5 6l1.5 1.5L7.5 5M3.5 12l1.5 1.5 2.5-2.5M3.5 18l1.5 1.5 2.5-2.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        <span class="t">Respuestas</span>
+      </a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <section id="v-quiz" class="wrap" aria-label="Quiz">
+    <article class="tarjeta" id="tarjeta"></article>
+    <p class="sesion" id="sesion"></p>
+    <p class="atajos">Teclado: 1–4 o A–D para responder, V o F en verdadero o falso, Enter para seguir.</p>
+  </section>
+
+  <section id="v-resp" class="wrap" aria-label="Todas las respuestas" hidden>
+    <div class="resp-cab">
+      <h2>Todas las respuestas</h2>
+      <a class="b-sec" href="#">Volver al quiz</a>
+    </div>
+    <div class="filtros">
+      <input type="search" id="buscar" placeholder="Buscar: Berna, fonograma, art. 118…" aria-label="Buscar en las preguntas" autocomplete="off">
+      <div class="chips" id="chips" role="group" aria-label="Filtrar por sección"></div>
+      <label class="check"><input type="checkbox" id="ord-fallos"> Las que más he fallado primero</label>
+    </div>
+    <p class="r-cuenta" id="r-cuenta"></p>
+    <ol class="lista" id="lista"></ol>
+  </section>
+</main>
+
+<footer class="pie">
+  <p>Preguntas, opciones, respuestas, retroalimentación y fuentes tomadas sin cambios del Banco de Preguntas Resuelto de Propiedad Intelectual (OMPI y Código Ingenios). Las notas «Tu elección» son un resumen añadido para estudiar. Tu progreso se guarda solo en este navegador.</p>
+</footer>
+
+<dialog id="dlg" aria-labelledby="dlg-tit">
+  <div class="d-cab">
+    <h2 id="dlg-tit">Opciones</h2>
+    <button type="button" class="d-x" id="d-cerrar" aria-label="Cerrar">
+      <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg>
+    </button>
+  </div>
+  <div class="d-cuerpo">
+    <fieldset>
+      <legend>Qué practicar</legend>
+      <div id="d-secciones"></div>
+    </fieldset>
+    <fieldset>
+      <legend>Orden de las preguntas</legend>
+      <label class="radio"><input type="radio" name="orden" id="o-azar" value="azar"> Al azar</label>
+      <label class="radio"><input type="radio" name="orden" id="o-banco" value="banco"> Como en el banco, de la 1 a la 76</label>
+    </fieldset>
+    <fieldset>
+      <legend>Al responder</legend>
+      <label class="check"><input type="checkbox" id="o-mezclar"> Mezclar el orden de las opciones A–D</label>
+      <label class="check"><input type="checkbox" id="o-auto"> Pasar sola a la siguiente cuando acierto</label>
+    </fieldset>
+    <details class="d-como">
+      <summary>Cómo funciona</summary>
+      <ul>
+        <li>Cada vuelta pasa por <b>todas</b> las preguntas de las secciones elegidas, al azar o en orden. Si cierras la página, sigues donde te quedaste.</li>
+        <li>Si aciertas una pregunta a la primera, queda <b>dominada</b> y no vuelve a salir en esta vuelta.</li>
+        <li>Si fallas, ves la respuesta correcta, el porqué y la fuente. La pregunta vuelve a salir unas preguntas después.</li>
+        <li>Una pregunta que fallaste queda dominada cuando la aciertas dos veces seguidas.</li>
+        <li>En emparejamiento eliges, fila por fila, qué corresponde a cada elemento. Cuenta como acertada si aciertas las cuatro filas.</li>
+        <li>Al terminar puedes repasar solo las que fallaste o hacer otra vuelta completa.</li>
+      </ul>
+    </details>
+    <button type="button" class="b-peligro" id="o-borrar">Borrar mi progreso</button>
+  </div>
+  <div class="d-pie"><button type="button" class="sig" id="d-listo">Listo</button></div>
+</dialog>
+
+<script src="js/preguntas.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>
